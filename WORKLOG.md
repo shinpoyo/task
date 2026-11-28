@@ -1,5 +1,34 @@
 # 作業履歴
 
+## 2026-11-28 複数AIの作業を同期する仕組み（AI Sync Hub）を作成
+
+### 依頼
+様々なAIを同時に使っているので、作業をそれぞれで同期できる仕組みを作りたい。Webブラウザで動くと良い。
+
+### 確認した要件
+- 対象AI: チャット型（ChatGPT・Claude・Gemini）とコーディング型（Claude Code・Codex など）の両方
+- 同期したいもの: タスクの共有・分担、文脈の引き継ぎ、成果物の集約（すべて）
+- 保存先: GitHub リポジトリ
+
+### 実施内容
+1. 共通ロジック `docs/core.js` を作成（データ形式・項目単位のマージ・引き継ぎプロンプト生成・`ai-sync` ブロックの解析・CONTEXT.md 生成）。ブラウザと Node CLI で共用
+2. ブラウザ画面 `docs/index.html` / `app.js` / `style.css` を作成（ボード・引き継ぎ・成果物・文脈・履歴の5タブ、ダークモード・スマホ対応）
+3. `docs/github.js`: GitHub API（Git Data API）で `state.json` と `CONTEXT.md` を1コミットで書き込む。先に別の更新があれば取り直してマージし再試行
+4. CLI `scripts/ai-sync.mjs` を作成（claim / status / add / decide / output / apply / prompt など）。git のマージドライバーも用意
+5. AI向けの指示: `AGENTS.md`、`CLAUDE.md`、`.github/copilot-instructions.md`、`ai-sync/PROTOCOL.md`
+6. 初期データ `ai-sync/state.json` を作成（導入タスク3件・決定事項2件）
+7. 動作確認（Playwright + GitHub API のモック）
+   - 接続 → 取得 → タスク追加 → 自動保存の途中で別AIの書き込みを挟んでも、両方のタスクが残ることを確認
+   - 引き継ぎプロンプト生成 → 返信取り込みで、状態更新・新規タスク・決定事項・成果物が反映されることを確認
+   - スマホ幅（390px）で横スクロールが出ないことを確認
+   - 別ブランチで `state.json` を変更して git merge → マージドライバーで自動マージされることを確認
+8. 修正: 新しいブラウザの初期データがリモートのプロジェクト名を上書きしていた → 初期データの時刻を最古にして解消
+
+### 次の作業
+- GitHub Pages を有効にする（Settings → Pages → `/docs`）
+- Fine-grained トークンを作成して画面に設定する
+- 実際の GitHub API との接続は未確認（トークンが必要なため）。初回接続時に動作を確認する
+
 ## 2026-10-04 YouTube動画の解析（tI_RF6_mmW8）
 
 ### 依頼

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "project": {
+    "name": "AI Sync Hub の導入",
+    "goal": "複数のAI（チャット型・コーディング型）の作業をタスク・文脈・成果物の単位で同期する",
+    "updatedAt": "2026-11-28T12:16:53.387Z"
+  },
+  "context": {
+    "summary": "AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は GitHub Pages で公開し、実際のプロジェクトで使い始める。",
+    "notes": "",
+    "updatedAt": "2026-11-28T12:16:53.360Z"
+  },
+  "deleted": {},
+  "agents": [
+    {
+      "id": "a_human",
+      "name": "自分",
+      "kind": "human",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    },
+    {
+      "id": "a_chatgpt",
+      "name": "ChatGPT",
+      "kind": "chat",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    },
+    {
+      "id": "a_claude",
+      "name": "Claude",
+      "kind": "chat",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    },
+    {
+      "id": "a_gemini",
+      "name": "Gemini",
+      "kind": "chat",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    },
+    {
+      "id": "a_claudecode",
+      "name": "Claude Code",
+      "kind": "coding",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    },
+    {
+      "id": "a_codex",
+      "name": "Codex",
+      "kind": "coding",
+      "updatedAt": "2026-11-28T12:16:53.169Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t_mx0dkdrorfftv",
+      "title": "AI Sync Hub を GitHub Pages で公開する",
+      "detail": "Settings → Pages で docs フォルダを公開し、ブラウザから開けるようにする",
+      "assignee": "自分",
+      "status": "todo",
+      "createdAt": "2026-11-28T12:16:53.172Z",
+      "updatedAt": "2026-11-28T12:16:53.172Z",
+      "by": "Claude Code"
+    },
+    {
+      "id": "t_mx0dkdsub8ls9",
+      "title": "GitHubトークン（Fine-grained）を作成して画面に設定する",
+      "detail": "",
+      "assignee": "自分",
+      "status": "todo",
+      "createdAt": "2026-11-28T12:16:53.213Z",
+      "updatedAt": "2026-11-28T12:16:53.213Z",
+      "by": "Claude Code"
+    },
+    {
+      "id": "t_mx0dkdtpbalgk",
+      "title": "最初の本番プロジェクトの目的・現状まとめを書く",
+      "detail": "",
+      "assignee": "",
+      "status": "todo",
+      "createdAt": "2026-11-28T12:16:53.245Z",
+      "updatedAt": "2026-11-28T12:16:53.245Z",
+      "by": "Claude Code"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d_mx0dkduj7hi2k",
+      "text": "AI間の共有データは ai-sync/state.json に集約し、GitHubで同期する",
+      "by": "Claude Code",
+      "createdAt": "2026-11-28T12:16:53.275Z",
+      "updatedAt": "2026-11-28T12:16:53.275Z"
+    },
+    {
+      "id": "d_mx0dkdvp54wxx",
+      "text": "チャット型AIとは引き継ぎプロンプト＋ai-syncブロックでやり取りする",
+      "by": "Claude Code",
+      "createdAt": "2026-11-28T12:16:53.317Z",
+      "updatedAt": "2026-11-28T12:16:53.317Z"
+    }
+  ],
+  "outputs": [],
+  "log": [
+    {
+      "id": "l_mx0dkdroyocbx",
+      "ts": "2026-11-28T12:16:53.172Z",
+      "agent": "Claude Code",
+      "message": "タスク追加: AI Sync Hub を GitHub Pages で公開する",
+      "updatedAt": "2026-11-28T12:16:53.172Z"
+    },
+    {
+      "id": "l_mx0dkdsui6bbh",
+      "ts": "2026-11-28T12:16:53.214Z",
+      "agent": "Claude Code",
+      "message": "タスク追加: GitHubトークン（Fine-grained）を作成して画面に設定する",
+      "updatedAt": "2026-11-28T12:16:53.214Z"
+    },
+    {
+      "id": "l_mx0dkdtpb5vaj",
+      "ts": "2026-11-28T12:16:53.245Z",
+      "agent": "Claude Code",
+      "message": "タスク追加: 最初の本番プロジェクトの目的・現状まとめを書く",
+      "updatedAt": "2026-11-28T12:16:53.245Z"
+    },
+    {
+      "id": "l_mx0dkdujwjzkh",
+      "ts": "2026-11-28T12:16:53.275Z",
+      "agent": "Claude Code",
+      "message": "決定事項: AI間の共有データは ai-sync/state.json に集約し、GitHubで同期する",
+      "updatedAt": "2026-11-28T12:16:53.275Z"
+    },
+    {
+      "id": "l_mx0dkdvp9qj6o",
+      "ts": "2026-11-28T12:16:53.317Z",
+      "agent": "Claude Code",
+      "message": "決定事項: チャット型AIとは引き継ぎプロンプト＋ai-syncブロックでやり取りする",
+      "updatedAt": "2026-11-28T12:16:53.317Z"
+    },
+    {
+      "id": "l_mx0dkdwxeihlo",
+      "ts": "2026-11-28T12:16:53.361Z",
+      "agent": "Claude Code",
+      "message": "文脈（現状まとめ）を更新",
+      "updatedAt": "2026-11-28T12:16:53.361Z"
+    }
+  ]
+}
