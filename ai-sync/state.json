@@ -186,6 +186,13 @@
       "agent": "Claude Code",
       "message": "スマホ対応: 貼り付けボタン追加、設定の初期値を入れてトークン入力だけで接続できるように",
       "updatedAt": "2026-12-06T12:06:43.699Z"
+    },
+    {
+      "id": "l_mxbswpauvd4eu",
+      "ts": "2026-12-06T12:11:50.154Z",
+      "agent": "Claude Code",
+      "message": "Pagesが root 公開だったため、_config.yml で docs 以外を非公開にし、トップを docs/ に転送",
+      "updatedAt": "2026-12-06T12:11:50.154Z"
     }
   ]
 }

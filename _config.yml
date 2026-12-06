@@ -1,0 +1,12 @@
+# GitHub Pages（Jekyll）の設定
+# Pages の公開元が「/ (root)」になっていても、アプリ（docs/）以外は公開しないようにする
+exclude:
+  - ai-sync
+  - analysis
+  - scripts
+  - README.md
+  - WORKLOG.md
+  - AGENTS.md
+  - CLAUDE.md
+  - .gitattributes
+  - .github
