@@ -66,10 +66,11 @@
       "title": "GitHubトークン（Fine-grained）を作成して画面に設定する",
       "detail": "",
       "assignee": "自分",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-11-28T12:16:53.213Z",
-      "updatedAt": "2026-11-28T12:16:53.213Z",
-      "by": "Claude Code"
+      "updatedAt": "2026-12-06T12:16:19.702Z",
+      "by": "Claude Code",
+      "note": ""
     },
     {
       "id": "t_mx0dkdtpbalgk",
@@ -200,6 +201,13 @@
       "agent": "Claude Code",
       "message": "Pagesの公開元を /docs に変更。デプロイ成功を確認（公開物はアプリのみ）",
       "updatedAt": "2026-12-06T12:14:18.556Z"
+    },
+    {
+      "id": "l_mxbt2h9y18ydo",
+      "ts": "2026-12-06T12:16:19.702Z",
+      "agent": "ぽよのしん",
+      "message": "「GitHubトークン（Fine-grained）を作成して画面に設定する」を 未着手 → 完了",
+      "updatedAt": "2026-12-06T12:16:19.702Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 <!-- このファイルは AI Sync Hub が state.json から自動生成します。直接編集しないでください。 -->
 # 共有コンテキスト
 
-最終更新: 2026-12-06 12:14 (UTC)
+最終更新: 2026-12-06 12:16 (UTC)
 
 ## プロジェクト: AI Sync Hub の導入
 
@@ -17,12 +17,13 @@ AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は Git
 - トークンはこのリポジトリ専用・Contents のみ・有効期限付きの Fine-grained token を使う（Claude Code）
 
 ## タスク一覧
-- [未着手] GitHubトークン（Fine-grained）を作成して画面に設定する (id: t_mx0dkdsub8ls9 / 担当: 自分)
 - [未着手] 最初の本番プロジェクトの目的・現状まとめを書く (id: t_mx0dkdtpbalgk)
 - [未着手] 共有データを専用の非公開リポジトリに分けるか検討する (id: t_mxbsp7d4l6hiz)
 - [完了] AI Sync Hub を GitHub Pages で公開する (id: t_mx0dkdrorfftv / 担当: 自分)
+- [完了] GitHubトークン（Fine-grained）を作成して画面に設定する (id: t_mx0dkdsub8ls9 / 担当: 自分)
 
 ## 最近の動き
+- 2026-12-06 12:16 [ぽよのしん] 「GitHubトークン（Fine-grained）を作成して画面に設定する」を 未着手 → 完了
 - 2026-12-06 12:14 [Claude Code] Pagesの公開元を /docs に変更。デプロイ成功を確認（公開物はアプリのみ）
 - 2026-12-06 12:11 [Claude Code] Pagesが root 公開だったため、_config.yml で docs 以外を非公開にし、トップを docs/ に転送
 - 2026-12-06 12:06 [Claude Code] スマホ対応: 貼り付けボタン追加、設定の初期値を入れてトークン入力だけで接続できるように
