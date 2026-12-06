@@ -76,10 +76,10 @@
       "id": "t_mx0dkdtpbalgk",
       "title": "最初の本番プロジェクトの目的・現状まとめを書く",
       "detail": "",
-      "assignee": "",
-      "status": "todo",
+      "assignee": "ChatGPT",
+      "status": "doing",
       "createdAt": "2026-11-28T12:16:53.245Z",
-      "updatedAt": "2026-11-28T12:16:53.245Z",
+      "updatedAt": "2026-12-06T12:44:10.098Z",
       "by": "Claude Code"
     },
     {
@@ -208,6 +208,13 @@
       "agent": "ぽよのしん",
       "message": "「GitHubトークン（Fine-grained）を作成して画面に設定する」を 未着手 → 完了",
       "updatedAt": "2026-12-06T12:16:19.702Z"
+    },
+    {
+      "id": "l_mxbu2a5ufdjfi",
+      "ts": "2026-12-06T12:44:10.098Z",
+      "agent": "ぽよのしん",
+      "message": "「最初の本番プロジェクトの目的・現状まとめを書く」を 未着手 → 作業中",
+      "updatedAt": "2026-12-06T12:44:10.098Z"
     }
   ]
 }
