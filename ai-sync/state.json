@@ -193,6 +193,13 @@
       "agent": "Claude Code",
       "message": "Pagesが root 公開だったため、_config.yml で docs 以外を非公開にし、トップを docs/ に転送",
       "updatedAt": "2026-12-06T12:11:50.154Z"
+    },
+    {
+      "id": "l_mxbszvst690fc",
+      "ts": "2026-12-06T12:14:18.556Z",
+      "agent": "Claude Code",
+      "message": "Pagesの公開元を /docs に変更。デプロイ成功を確認（公開物はアプリのみ）",
+      "updatedAt": "2026-12-06T12:14:18.556Z"
     }
   ]
 }
