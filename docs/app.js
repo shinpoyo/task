@@ -25,7 +25,8 @@ function lsSet(key, value) {
   } catch {}
 }
 
-let settings = { owner: '', repo: '', branch: '', dir: 'ai-sync', token: '', me: '自分', interval: 30, ...lsGet(LS_SETTINGS, {}) };
+// スマホでの入力を減らすため、このリポジトリを初期値にしておく
+let settings = { owner: 'shinpoyo', repo: 'task', branch: 'claude/tender-pascal-6h4h19', dir: 'ai-sync', token: '', me: '自分', interval: 30, ...lsGet(LS_SETTINGS, {}) };
 let state = core.normalize(lsGet(LS_STATE, null) || core.emptyState());
 let store = null;
 let dirty = false;
@@ -444,6 +445,15 @@ function previewReply() {
   return r;
 }
 $('imReply').addEventListener('input', previewReply);
+$('imPaste').addEventListener('click', async () => {
+  try {
+    $('imReply').value = await navigator.clipboard.readText();
+    previewReply();
+  } catch {
+    $('imReply').focus();
+    toast('自動で貼り付けできませんでした。入力欄を長押しして「ペースト」してください');
+  }
+});
 $('imApply').addEventListener('click', () => {
   const r = previewReply();
   if (!r) return toast('返信を貼り付けてください');

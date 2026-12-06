@@ -23,6 +23,7 @@ AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は Git
 - [完了] AI Sync Hub を GitHub Pages で公開する (id: t_mx0dkdrorfftv / 担当: 自分)
 
 ## 最近の動き
+- 2026-12-06 12:06 [Claude Code] スマホ対応: 貼り付けボタン追加、設定の初期値を入れてトークン入力だけで接続できるように
 - 2026-12-06 12:06 [Claude Code] タスク追加: 共有データを専用の非公開リポジトリに分けるか検討する
 - 2026-12-06 12:06 [Claude Code] 決定事項: トークンはこのリポジトリ専用・Contents のみ・有効期限付きの Fine-grained token を使う
 - 2026-12-06 12:06 [Claude Code] 「AI Sync Hub を GitHub Pages で公開する」を 未着手 → 完了
