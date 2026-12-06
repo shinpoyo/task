@@ -1,6 +1,12 @@
 import * as core from './core.js';
 import { GitHubStore } from './github.js';
 
+// 他のサイトに iframe で埋め込まれた場合は動かさない（クリックジャッキング対策）
+if (window.top !== window.self) {
+  document.body.textContent = 'このページは埋め込み表示では使えません。直接開いてください。';
+  throw new Error('framed');
+}
+
 const LS_STATE = 'aisync.state';
 const LS_SETTINGS = 'aisync.settings';
 const $ = (id) => document.getElementById(id);
@@ -229,7 +235,7 @@ function renderContext() {
     state.decisions
       .map(
         (d) => `<li data-id="${esc(d.id)}"><span class="text">${esc(d.text)}</span>
-        <span class="hint" style="margin:0">${esc(d.by || '')}</span>
+        <span class="hint inline">${esc(d.by || '')}</span>
         <button class="btn small danger" data-del-decision>削除</button></li>`,
       )
       .join('') || '<li class="hint">まだありません</li>';
@@ -422,13 +428,18 @@ function previewReply() {
     return r;
   }
   const u = r.update || {};
-  const parts = [];
-  if (u.tasks?.length) parts.push(`タスク更新 ${u.tasks.length}件`);
-  if (u.newTasks?.length) parts.push(`新規タスク ${u.newTasks.length}件`);
-  if (u.decisions?.length) parts.push(`決定事項 ${u.decisions.length}件`);
-  if (u.summary) parts.push('現状まとめの更新');
-  if (r.body) parts.push(`成果物（${r.body.length}文字）`);
-  el.textContent = (r.update ? 'ai-sync ブロックを検出: ' : 'ai-sync ブロックなし: ') + (parts.join(' / ') || '内容なし');
+  const lines = [];
+  for (const p of u.tasks || []) {
+    const t = core.findTask(state, p.id || p.title);
+    lines.push(`・タスク更新: ${t ? t.title : `（見つからないid: ${p.id}）`} → ${core.statusLabel(p.status || t?.status)}${p.note ? `（${p.note}）` : ''}`);
+  }
+  for (const n of u.newTasks || []) lines.push(`・新規タスク: ${n?.title || ''}`);
+  for (const d of u.decisions || []) lines.push(`・決定事項: ${typeof d === 'string' ? d : d?.text}`);
+  if (u.summary) lines.push(`・現状まとめを置き換え: ${String(u.summary).slice(0, 120)}${String(u.summary).length > 120 ? '…' : ''}`);
+  if (r.body) lines.push(`・成果物として保存（${r.body.length}文字）`);
+  el.textContent =
+    (r.update ? 'ai-sync ブロックを検出。取り込むと次の変更をします（内容を確認してください）:\n' : 'ai-sync ブロックなし:\n') +
+    (lines.join('\n') || '内容なし');
   el.className = 'preview';
   return r;
 }

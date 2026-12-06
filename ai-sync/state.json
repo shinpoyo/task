@@ -55,10 +55,11 @@
       "title": "AI Sync Hub を GitHub Pages で公開する",
       "detail": "Settings → Pages で docs フォルダを公開し、ブラウザから開けるようにする",
       "assignee": "自分",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-11-28T12:16:53.172Z",
-      "updatedAt": "2026-11-28T12:16:53.172Z",
-      "by": "Claude Code"
+      "updatedAt": "2026-12-06T12:06:00.224Z",
+      "by": "Claude Code",
+      "note": "Pagesのデプロイ成功を確認（shinpoyo.com/task/ に転送）"
     },
     {
       "id": "t_mx0dkdsub8ls9",
@@ -79,6 +80,16 @@
       "createdAt": "2026-11-28T12:16:53.245Z",
       "updatedAt": "2026-11-28T12:16:53.245Z",
       "by": "Claude Code"
+    },
+    {
+      "id": "t_mxbsp7d4l6hiz",
+      "title": "共有データを専用の非公開リポジトリに分けるか検討する",
+      "detail": "トークンが漏れてもコードを書き換えられないように、ai-sync データだけを別リポジトリに置く案",
+      "assignee": "",
+      "status": "todo",
+      "createdAt": "2026-12-06T12:06:00.328Z",
+      "updatedAt": "2026-12-06T12:06:00.328Z",
+      "by": "Claude Code"
     }
   ],
   "decisions": [
@@ -95,6 +106,13 @@
       "by": "Claude Code",
       "createdAt": "2026-11-28T12:16:53.317Z",
       "updatedAt": "2026-11-28T12:16:53.317Z"
+    },
+    {
+      "id": "d_mxbsp7bzgv6vm",
+      "text": "トークンはこのリポジトリ専用・Contents のみ・有効期限付きの Fine-grained token を使う",
+      "by": "Claude Code",
+      "createdAt": "2026-12-06T12:06:00.287Z",
+      "updatedAt": "2026-12-06T12:06:00.287Z"
     }
   ],
   "outputs": [],
@@ -140,6 +158,27 @@
       "agent": "Claude Code",
       "message": "文脈（現状まとめ）を更新",
       "updatedAt": "2026-11-28T12:16:53.361Z"
+    },
+    {
+      "id": "l_mxbsp7a9p36vj",
+      "ts": "2026-12-06T12:06:00.225Z",
+      "agent": "Claude Code",
+      "message": "「AI Sync Hub を GitHub Pages で公開する」を 未着手 → 完了",
+      "updatedAt": "2026-12-06T12:06:00.225Z"
+    },
+    {
+      "id": "l_mxbsp7bz3flj9",
+      "ts": "2026-12-06T12:06:00.287Z",
+      "agent": "Claude Code",
+      "message": "決定事項: トークンはこのリポジトリ専用・Contents のみ・有効期限付きの Fine-grained token を使う",
+      "updatedAt": "2026-12-06T12:06:00.287Z"
+    },
+    {
+      "id": "l_mxbsp7d455tk1",
+      "ts": "2026-12-06T12:06:00.328Z",
+      "agent": "Claude Code",
+      "message": "タスク追加: 共有データを専用の非公開リポジトリに分けるか検討する",
+      "updatedAt": "2026-12-06T12:06:00.328Z"
     }
   ]
 }
