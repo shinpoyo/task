@@ -5,7 +5,7 @@
 
 - 共有データ本体: `ai-sync/state.json`（タスク・文脈・決定事項・成果物・履歴）
 - 読みやすい要約: `ai-sync/CONTEXT.md`（state.json から自動生成。直接編集しない）
-- 人が使う画面: `docs/index.html`（GitHub Pages でブラウザから開く）
+- 人が使う画面: `app/index.html`（現在は公開停止中。再公開時は `docs/` に戻して GitHub Pages で開く）
 
 ## コーディング型AI（Claude Code / Codex / Cursor など）の手順
 

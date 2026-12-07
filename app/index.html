@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>AI Sync Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⇄</span>
+      <div>
+        <div class="app-name">AI Sync Hub</div>
+        <div class="project-name" id="projectName">-</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="sync-status" id="syncStatus" title="同期状態">ローカル</span>
+      <button id="syncBtn" class="btn">同期</button>
+      <button id="settingsBtn" class="btn ghost" aria-label="設定">設定</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="board" class="active">ボード</button>
+    <button role="tab" data-tab="handoff">引き継ぎ</button>
+    <button role="tab" data-tab="outputs">成果物</button>
+    <button role="tab" data-tab="context">文脈</button>
+    <button role="tab" data-tab="log">履歴</button>
+  </nav>
+
+  <main>
+    <!-- ボード -->
+    <section id="tab-board" class="tab-panel active">
+      <form id="addTaskForm" class="row-form">
+        <input id="newTaskTitle" placeholder="新しいタスク（例: 競合調査をまとめる）" required />
+        <select id="newTaskAssignee" aria-label="担当"></select>
+        <button class="btn primary">追加</button>
+      </form>
+      <div class="filter-row">
+        <label>担当で絞り込み <select id="boardFilter"></select></label>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- 引き継ぎ -->
+    <section id="tab-handoff" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>① AIに渡すプロンプトを作る</h2>
+          <p class="hint">共有コンテキストと依頼内容をまとめたプロンプトを作ります。チャット型AI（ChatGPT・Claude・Gemini など）に貼り付けてください。</p>
+          <div class="grid-form">
+            <label>渡す相手 <select id="hoAgent"></select></label>
+            <label>依頼するタスク <select id="hoTask"></select></label>
+            <label class="full">追加の指示（任意） <textarea id="hoExtra" rows="2" placeholder="例: 箇条書き5点以内で"></textarea></label>
+          </div>
+          <div class="btn-row">
+            <button id="hoBuild" class="btn primary">プロンプトを作る</button>
+            <button id="hoCopy" class="btn">コピー</button>
+            <label class="check"><input type="checkbox" id="hoClaim" checked /> タスクを「作業中」にする</label>
+          </div>
+          <textarea id="hoPrompt" rows="14" readonly placeholder="ここにプロンプトが表示されます"></textarea>
+        </div>
+        <div class="card">
+          <h2>② AIの返信を取り込む</h2>
+          <p class="hint">AIの返信をまるごと貼り付けます。最後の <code>ai-sync</code> ブロックからタスクの状態・決定事項を自動更新し、本文は成果物として保存します。</p>
+          <div class="grid-form">
+            <label>返信したAI <select id="imAgent"></select></label>
+            <label>対象タスク <select id="imTask"></select></label>
+          </div>
+          <div class="btn-row"><button type="button" id="imPaste" class="btn">クリップボードから貼り付け</button></div>
+          <textarea id="imReply" rows="12" placeholder="AIの返信を貼り付け"></textarea>
+          <div id="imPreview" class="preview"></div>
+          <div class="btn-row">
+            <button id="imApply" class="btn primary">取り込む</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 成果物 -->
+    <section id="tab-outputs" class="tab-panel">
+      <div class="filter-row">
+        <label>タスク <select id="outFilter"></select></label>
+        <label class="check"><input type="checkbox" id="outCompare" /> 横に並べて比較</label>
+      </div>
+      <details class="card">
+        <summary>成果物を手動で追加</summary>
+        <form id="addOutputForm" class="grid-form">
+          <label>AI <select id="aoAgent"></select></label>
+          <label>タスク <select id="aoTask"></select></label>
+          <label class="full">タイトル <input id="aoTitle" /></label>
+          <label class="full">内容 <textarea id="aoContent" rows="6" required></textarea></label>
+          <div class="full"><button class="btn primary">追加</button></div>
+        </form>
+      </details>
+      <div id="outputs" class="outputs"></div>
+    </section>
+
+    <!-- 文脈 -->
+    <section id="tab-context" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>プロジェクト</h2>
+          <label>名前 <input id="ctxName" /></label>
+          <label>目的 <textarea id="ctxGoal" rows="2"></textarea></label>
+          <label>現状まとめ（全AIに共有されます） <textarea id="ctxSummary" rows="8"></textarea></label>
+          <label>前提・メモ <textarea id="ctxNotes" rows="5"></textarea></label>
+          <p class="hint" id="ctxSaved"></p>
+        </div>
+        <div>
+          <div class="card">
+            <h2>決定事項</h2>
+            <form id="addDecisionForm" class="row-form">
+              <input id="newDecision" placeholder="例: UIはReactではなく素のJSで作る" required />
+              <button class="btn">追加</button>
+            </form>
+            <ul id="decisions" class="plain-list"></ul>
+          </div>
+          <div class="card">
+            <h2>参加しているAI</h2>
+            <form id="addAgentForm" class="row-form">
+              <input id="newAgentName" placeholder="例: Perplexity" required />
+              <select id="newAgentKind">
+                <option value="chat">チャット型</option>
+                <option value="coding">コーディング型</option>
+                <option value="human">人</option>
+              </select>
+              <button class="btn">追加</button>
+            </form>
+            <ul id="agents" class="plain-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 履歴 -->
+    <section id="tab-log" class="tab-panel">
+      <ul id="log" class="log-list"></ul>
+    </section>
+  </main>
+
+  <!-- タスク編集 -->
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <h2>タスクを編集</h2>
+      <label>タイトル <input id="tdTitle" required /></label>
+      <label>詳細・依頼内容 <textarea id="tdDetail" rows="5"></textarea></label>
+      <div class="grid-form">
+        <label>担当 <select id="tdAssignee"></select></label>
+        <label>状態 <select id="tdStatus"></select></label>
+      </div>
+      <label>メモ <input id="tdNote" /></label>
+      <p class="hint" id="tdMeta"></p>
+      <div class="btn-row">
+        <button value="save" class="btn primary">保存</button>
+        <button value="handoff" class="btn">このタスクを引き継ぐ</button>
+        <button value="cancel" class="btn ghost" formnovalidate>閉じる</button>
+        <button value="delete" class="btn danger" formnovalidate>削除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 設定 -->
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <h2>同期の設定</h2>
+      <p class="hint">GitHubリポジトリに <code>ai-sync/state.json</code> と <code>ai-sync/CONTEXT.md</code> を保存して、端末・AI間で同期します。トークンはこのブラウザにだけ保存されます。</p>
+      <div class="grid-form">
+        <label>オーナー <input id="stOwner" placeholder="例: shinpoyo" /></label>
+        <label>リポジトリ <input id="stRepo" placeholder="例: task" /></label>
+        <label>ブランチ（空欄=既定） <input id="stBranch" /></label>
+        <label>フォルダ <input id="stDir" placeholder="ai-sync" /></label>
+        <label class="full">GitHubトークン（Fine-grained, Contents: Read and write）
+          <input id="stToken" type="password" autocomplete="off" placeholder="github_pat_..." />
+        </label>
+        <label>あなたの名前（履歴に表示） <input id="stMe" placeholder="自分" /></label>
+        <label>自動同期の間隔（秒, 0=しない） <input id="stInterval" type="number" min="0" step="5" /></label>
+      </div>
+      <div class="btn-row">
+        <button value="save" class="btn primary">保存して接続</button>
+        <button value="local" class="btn" formnovalidate>ローカルのみで使う</button>
+        <button value="cancel" class="btn ghost" formnovalidate>閉じる</button>
+      </div>
+      <hr />
+      <h3>バックアップ</h3>
+      <div class="btn-row">
+        <button type="button" id="exportBtn" class="btn">JSONを書き出す</button>
+        <label class="btn file-btn">JSONを読み込む（マージ）<input type="file" id="importFile" accept=".json,application/json" hidden /></label>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

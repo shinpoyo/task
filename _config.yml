@@ -1,6 +1,7 @@
 # GitHub Pages（Jekyll）の設定
-# Pages の公開元が「/ (root)」になっていても、アプリ（docs/）以外は公開しないようにする
+# Pages の公開元が「/ (root)」になっていても、docs/（公開用ページ）以外は公開しないようにする
 exclude:
+  - app
   - ai-sync
   - analysis
   - scripts

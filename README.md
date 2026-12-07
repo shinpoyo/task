@@ -7,7 +7,7 @@ ChatGPT・Claude・Gemini などのチャット型AIと、Claude Code・Codex �
 データは GitHub リポジトリの `ai-sync/state.json` に保存され、ブラウザ画面・CLI・各AIが同じデータを読み書きします。
 
 ```
- ブラウザ画面 (docs/)  ──GitHub API──┐
+ ブラウザ画面 (app/)   ──GitHub API──┐
                                       ├─▶ ai-sync/state.json ─自動生成─▶ ai-sync/CONTEXT.md
  コーディング型AI ──CLI + git push──┘                                     ▲ AIが作業前に読む
  チャット型AI ⇄ 人がコピペ（引き継ぎプロンプト / ai-syncブロック付き返信）
@@ -23,7 +23,7 @@ ChatGPT・Claude・Gemini などのチャット型AIと、Claude Code・Codex �
 
 ### 使い始める
 1. GitHub の Settings → Pages で「Deploy from a branch」→ ブランチを選び、フォルダを `/docs` にして公開
-   （公開しなくても `docs/index.html` をローカルで開けば使えます）
+   （※2026-12-07 現在、公開を停止中。アプリ本体は `app/` にあり、`docs/` には「公開停止中」ページだけを置いている。再公開するときは `app/` の中身を `docs/` に戻す）
 2. GitHub の Settings → Developer settings → Fine-grained tokens でトークンを作成
    - Repository access: このリポジトリだけ / Permissions: **Contents: Read and write**
 3. 画面の「設定」にオーナー・リポジトリ・トークンを入れて「保存して接続」

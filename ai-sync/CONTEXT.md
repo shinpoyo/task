@@ -1,7 +1,7 @@
 <!-- このファイルは AI Sync Hub が state.json から自動生成します。直接編集しないでください。 -->
 # 共有コンテキスト
 
-最終更新: 2026-12-07 03:52 (UTC)
+最終更新: 2026-12-07 05:38 (UTC)
 
 ## プロジェクト: AI Sync Hub の導入
 
@@ -24,6 +24,7 @@ AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は Git
 - [完了] GitHubトークン（Fine-grained）を作成して画面に設定する (id: t_mx0dkdsub8ls9 / 担当: 自分)
 
 ## 最近の動き
+- 2026-12-07 05:38 [Claude Code] ユーザーの依頼でWeb公開を一時停止（アプリを app/ に移し、docs/ は公開停止中ページのみ）
 - 2026-12-07 03:52 [Claude Code] タスク追加: Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする
 - 2026-12-06 12:44 [ぽよのしん] 「最初の本番プロジェクトの目的・現状まとめを書く」を 未着手 → 作業中
 - 2026-12-06 12:16 [ぽよのしん] 「GitHubトークン（Fine-grained）を作成して画面に設定する」を 未着手 → 完了
@@ -38,7 +39,6 @@ AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は Git
 - 2026-11-28 12:16 [Claude Code] 決定事項: AI間の共有データは ai-sync/state.json に集約し、GitHubで同期する
 - 2026-11-28 12:16 [Claude Code] タスク追加: 最初の本番プロジェクトの目的・現状まとめを書く
 - 2026-11-28 12:16 [Claude Code] タスク追加: GitHubトークン（Fine-grained）を作成して画面に設定する
-- 2026-11-28 12:16 [Claude Code] タスク追加: AI Sync Hub を GitHub Pages で公開する
 
 ---
 

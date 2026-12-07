@@ -232,6 +232,13 @@
       "agent": "Claude Code",
       "message": "タスク追加: Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする",
       "updatedAt": "2026-12-07T03:52:53.711Z"
+    },
+    {
+      "id": "l_mxcub7b5nyy3r",
+      "ts": "2026-12-07T05:38:52.478Z",
+      "agent": "Claude Code",
+      "message": "ユーザーの依頼でWeb公開を一時停止（アプリを app/ に移し、docs/ は公開停止中ページのみ）",
+      "updatedAt": "2026-12-07T05:38:52.478Z"
     }
   ]
 }
