@@ -91,6 +91,16 @@
       "createdAt": "2026-12-06T12:06:00.328Z",
       "updatedAt": "2026-12-06T12:06:00.328Z",
       "by": "Claude Code"
+    },
+    {
+      "id": "t_mxcqiwumf1abn",
+      "title": "Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする",
+      "detail": "Zero Trust → Access → Self-hosted アプリ（shinpoyo.com/task）→ 自分のメールだけ許可、ワンタイムPINでログイン",
+      "assignee": "ぽよのしん",
+      "status": "todo",
+      "createdAt": "2026-12-07T03:52:53.706Z",
+      "updatedAt": "2026-12-07T03:52:53.706Z",
+      "by": "Claude Code"
     }
   ],
   "decisions": [
@@ -215,6 +225,13 @@
       "agent": "ぽよのしん",
       "message": "「最初の本番プロジェクトの目的・現状まとめを書く」を 未着手 → 作業中",
       "updatedAt": "2026-12-06T12:44:10.098Z"
+    },
+    {
+      "id": "l_mxcqiwun3i2a7",
+      "ts": "2026-12-07T03:52:53.711Z",
+      "agent": "Claude Code",
+      "message": "タスク追加: Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする",
+      "updatedAt": "2026-12-07T03:52:53.711Z"
     }
   ]
 }

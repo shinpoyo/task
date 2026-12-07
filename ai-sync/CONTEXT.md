@@ -1,7 +1,7 @@
 <!-- このファイルは AI Sync Hub が state.json から自動生成します。直接編集しないでください。 -->
 # 共有コンテキスト
 
-最終更新: 2026-12-06 12:44 (UTC)
+最終更新: 2026-12-07 03:52 (UTC)
 
 ## プロジェクト: AI Sync Hub の導入
 
@@ -18,11 +18,13 @@ AI Sync Hub（複数AIの作業同期の仕組み）を構築した。次は Git
 
 ## タスク一覧
 - [未着手] 共有データを専用の非公開リポジトリに分けるか検討する (id: t_mxbsp7d4l6hiz)
+- [未着手] Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする (id: t_mxcqiwumf1abn / 担当: ぽよのしん)
 - [作業中] 最初の本番プロジェクトの目的・現状まとめを書く (id: t_mx0dkdtpbalgk / 担当: ChatGPT)
 - [完了] AI Sync Hub を GitHub Pages で公開する (id: t_mx0dkdrorfftv / 担当: 自分)
 - [完了] GitHubトークン（Fine-grained）を作成して画面に設定する (id: t_mx0dkdsub8ls9 / 担当: 自分)
 
 ## 最近の動き
+- 2026-12-07 03:52 [Claude Code] タスク追加: Cloudflare Access で shinpoyo.com/task を自分だけ開けるようにする
 - 2026-12-06 12:44 [ぽよのしん] 「最初の本番プロジェクトの目的・現状まとめを書く」を 未着手 → 作業中
 - 2026-12-06 12:16 [ぽよのしん] 「GitHubトークン（Fine-grained）を作成して画面に設定する」を 未着手 → 完了
 - 2026-12-06 12:14 [Claude Code] Pagesの公開元を /docs に変更。デプロイ成功を確認（公開物はアプリのみ）
